@@ -1,0 +1,9 @@
+# Node.js
+node_modules
+package-lock.json
+
+# Tests
+coverage
+
+# Misc
+Assignment8.pdf
