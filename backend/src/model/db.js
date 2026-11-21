@@ -1,0 +1,26 @@
+import pg from 'pg';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const pool = new pg.Pool({
+  user: process.env.POSTGRES_USER,
+  password: process.env.POSTGRES_PASSWORD,
+  host: 'localhost',
+  port: 5432,
+  database: process.env.POSTGRES_DB,
+});
+
+/**
+ * Retrieve user by credentials
+ * @param {string} username username
+ * @param {string} password password
+ * @returns {object|undefined} user
+ */
+export async function retrieveUserByCredentials(username, password) {
+  const query = `
+      SELECT * FROM users WHERE data->>'username'=$1 AND data->>'password'=$2`;
+  const result = await pool.query(query, [username, password]);
+  if (result.rows.length === 0) return undefined;
+  return result.rows[0];
+}

@@ -10,13 +10,15 @@
 */
 import express from 'express';
 import cors from 'cors';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import swaggerUi from 'swagger-ui-express';
 import fs from 'fs';
 import path from 'node:path';
 import OpenApiValidator from 'express-openapi-validator';
 import {fileURLToPath} from 'node:url';
 import http from 'http';
+
+import {login} from './router/login.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,6 +49,8 @@ app.use(
 
 // Your routes go here; however, do NOT write then inline.
 // Create additional modules and delegate to their exports.
+
+app.post('/api/v0/login', login);
 
 app.use((err, req, res, next) => {
   res.status(err.status).json({

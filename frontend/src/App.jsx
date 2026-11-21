@@ -9,15 +9,24 @@
 #######################################################################
 */
 
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+
+import Login from './view/Login';
+import Home from './view/Home';
+
 /**
  * Simple component with no state.
  * @returns {object} JSX
  */
 function App() {
   return (
-    <pre>
-      CSE186 Assignment 8 ( Your UI Goes Here )
-    </pre>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<Login/>}/>
+        <Route path='/login' element={<Login/>}/>
+        <Route path='/home' element={<Home/>}/>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
