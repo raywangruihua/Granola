@@ -28,6 +28,23 @@ paths:
           description: Authentication successful
         401:
           description: Invalid username or password
+  
+  /posts:
+    get:
+      security:
+        - cookieAuth: []
+      description: Retrieve all posts
+      responses:
+        200:
+          description: Posts retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+        401:
+          description: Anauthorised
 
 components:
   schemas:
@@ -38,5 +55,20 @@ components:
         username:
           type: string
         password:
+          type: string
+
+    Post:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        time:
+          type: string
+          format: date-time
+        content:
           type: string
  

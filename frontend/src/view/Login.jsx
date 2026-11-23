@@ -14,13 +14,13 @@ function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(false);
-
   const navigate = useNavigate();
 
   const onClick = (evt) => {
     evt.preventDefault();
     fetch('http://localhost:3010/api/v0/login', {
       method: 'POST',
+      credentials: 'include',
       body: JSON.stringify({
         'username': username,
         'password': password,
@@ -32,6 +32,7 @@ function Login() {
         .then((res) => {
           if (!res.ok) {
             setError(true);
+            return;
           }
           navigate('/home');
         });

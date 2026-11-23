@@ -11,6 +11,8 @@
 
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 
+import {LoginProvider} from './context/LoginContext';
+
 import Login from './view/Login';
 import Home from './view/Home';
 
@@ -20,13 +22,15 @@ import Home from './view/Home';
  */
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<Login/>}/>
-        <Route path='/login' element={<Login/>}/>
-        <Route path='/home' element={<Home/>}/>
-      </Routes>
-    </BrowserRouter>
+    <LoginProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<Login/>}/>
+          <Route path='/login' element={<Login/>}/>
+          <Route path='/home' element={<Home/>}/>
+        </Routes>
+      </BrowserRouter>
+    </LoginProvider>
   );
 }
 

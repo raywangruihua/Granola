@@ -7,9 +7,9 @@ import http from 'http';
 import 'dotenv/config';
 import backend from '../../backend/src/app.js';
 
-export let frontend;
-export let browser;
-export let page;
+let frontend;
+let browser;
+let page;
 
 beforeAll(() => {
   backend.listen(3010, () => {
@@ -19,7 +19,7 @@ beforeAll(() => {
       express()
           .use('/assets', express.static(
               path.join(__dirname, '..', '..', 'frontend', 'dist', 'assets')))
-          .get('/', function(req, res) {
+          .get(/.*/, function(req, res) {
             res.sendFile('index.html',
                 {root: path.join(__dirname, '..', '..', 'frontend', 'dist')});
           }),
@@ -43,6 +43,7 @@ beforeEach(async () => {
   });
   page = await browser.newPage();
   await page.goto('http://localhost:3000');
+  page.on('console', (msg) => console.log(msg.text()));
 });
 
 afterEach(async () => {
@@ -52,8 +53,14 @@ afterEach(async () => {
   }
 });
 
-export const login = async () => {
-  await page.type('input[type="text"]', 'fboarer0');
-  await page.type('input[type="password"]', 'vQ9?ElQj(');
+const login = async (username, password) => {
+  await page.type('input[type="text"]', username);
+  await page.type('input[type="password"]', password);
   await page.click('button[aria-label="Login"]');
+  await page.waitForResponse((res) =>
+    res.url().endsWith('/api/v0/login') &&
+    res.request().method() === 'POST',
+  );
 };
+
+export {page, login};

@@ -10,7 +10,7 @@ const JWT_ALGORITHM = 'HS256';
 /**
  * Encrypts text
  * @param {string} text text
- * @returns {object} no clue
+ * @returns {object} encrypted data object
  */
 function encrypt(text) {
   const iv = crypto.randomBytes(16);
@@ -26,6 +26,20 @@ function encrypt(text) {
 }
 
 /**
+ * Decrypts hash
+ * @param {string} hash hash
+ * @returns {string} decrypted hash
+ */
+function decrypt(hash) {
+  const decipher = crypto.createDecipheriv(
+      CRYPT_ALGORITHM, Buffer.from(KEY), Buffer.from(hash.iv, 'hex'));
+  decipher.setAuthTag(Buffer.from(hash.authTag, 'hex'));
+  let decrypted = decipher.update(hash.encryptedData, 'hex', 'utf8');
+  decrypted += decipher.final('utf8');
+  return decrypted;
+}
+
+/**
  * Encrypt and sign data
  * @param {object} data data
  * @returns {object} signed and encrypted ata
@@ -38,3 +52,21 @@ export function sign(data) {
         algorithm: JWT_ALGORITHM,
       });
 }
+
+/**
+ * Verify JWT token and return decrypted data if valid
+ * @param {string} token JWT token
+ * @returns {object} data object
+ */
+export function verify(token) {
+  let data;
+  jwt.verify(token, SECRET, (err, plain) => {
+    if (err) {
+      throw err;
+    }
+    data = plain;
+    delete data.iat;
+    delete data.exp;
+  });
+  return JSON.parse(decrypt(data));
+};

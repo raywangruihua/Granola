@@ -19,6 +19,8 @@ import {fileURLToPath} from 'node:url';
 import http from 'http';
 
 import {login} from './router/login.js';
+import {check} from './middleware/auth.js';
+import * as posts from './router/posts.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,10 +36,10 @@ app.use('/api/v0/docs', swaggerUi.serve, swaggerUi.setup(apidoc));
 
 // Allow connections from a non common origin so dev and preview
 // UIs can connect
-app.use(cors(
-    {origin: 'http://localhost:3000'},
-    {origin: 'http://localhost:4173'},
-));
+app.use(cors({
+  origin: ['http://localhost:3000', 'http://localhost:4173'],
+  credentials: true,
+}));
 
 app.use(
     OpenApiValidator.middleware({
@@ -51,6 +53,7 @@ app.use(
 // Create additional modules and delegate to their exports.
 
 app.post('/api/v0/login', login);
+app.get('/api/v0/posts', check, posts.retrieveAll);
 
 app.use((err, req, res, next) => {
   res.status(err.status).json({

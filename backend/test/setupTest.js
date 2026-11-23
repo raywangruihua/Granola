@@ -19,4 +19,15 @@ afterAll(async () => {
   await server.close();
 });
 
-export {request};
+const login = async (user) => {
+  let cookie;
+  await request.post('/api/v0/login')
+      .send(user)
+      .then((res) => {
+        cookie = res['header']['set-cookie'].find((value) =>
+          value.startsWith('authToken='));
+      });
+  return cookie;
+};
+
+export {request, login};

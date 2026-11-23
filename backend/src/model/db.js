@@ -15,7 +15,7 @@ const pool = new pg.Pool({
  * Retrieve user by credentials
  * @param {string} username username
  * @param {string} password password
- * @returns {object|undefined} user
+ * @returns {Promise<object|undefined>} user
  */
 export async function retrieveUserByCredentials(username, password) {
   const query = `
@@ -23,4 +23,21 @@ export async function retrieveUserByCredentials(username, password) {
   const result = await pool.query(query, [username, password]);
   if (result.rows.length === 0) return undefined;
   return result.rows[0];
+}
+
+/**
+ * Retrieve all posts
+ * @returns {Promise<Array>} all posts sorted by most recent first
+ */
+export async function retrieveAllPosts() {
+  const query = `
+      SELECT posts.id,
+             users.data->>'username' AS username,
+             posts.data
+      FROM posts 
+      INNER JOIN users ON posts.users=users.id 
+      ORDER BY (posts.data->>'time')::timestamptz DESC;
+  `;
+  const result = await pool.query(query);
+  return result.rows;
 }
