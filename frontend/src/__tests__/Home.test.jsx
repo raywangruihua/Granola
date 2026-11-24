@@ -3,43 +3,38 @@ import {render, screen} from '@testing-library/react';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import {http, HttpResponse} from 'msw';
 
-import {server} from './setupTests.js';
+import {server, mockLogout, mockGoodResponse} from './setupTests.js';
+import {UserProvider} from '../context/UserContext.jsx';
 
 import Home from '../view/Home';
 import Login from '../view/Login';
 
 const URL = 'http://localhost:3010/api/v0/posts';
-const POSTS = [
-  {
-    'id': 'e4847ee3-c635-48cd-8ad8-c6167083a7de',
-    'username': 'user123',
-    'time': '2026-09-29T22:36:13Z',
-    'content': 'Find me!',
-  },
-];
 
 const renderHome = () => {
+  localStorage.setItem('user', JSON.stringify({'username': 'user123'}));
   render(
-      <BrowserRouter>
-        <Routes>
-          <Route path='/' element={<Home/>}/>
-          <Route path='/login' element={<Login/>}/>
-        </Routes>
-      </BrowserRouter>,
+      <UserProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path='/' element={<Home/>}/>
+            <Route path='/home' element={<Home/>}/>
+            <Route path='/login' element={<Login/>}/>
+          </Routes>
+        </BrowserRouter>
+      </UserProvider>,
   );
 };
 
-it('Renders', () => renderHome());
-
-it('Logout button exists', () => {
+it('Renders', () => {
+  mockGoodResponse();
   renderHome();
-  expect(screen.queryByLabelText('Logout')).toBeInTheDocument();
 });
 
 it('Handles error response', async () => {
   server.use(
       http.get(URL, async () => {
-        return HttpResponse.json({}, {
+        return HttpResponse.json(null, {
           status: 401,
         });
       }),
@@ -49,18 +44,20 @@ it('Handles error response', async () => {
 });
 
 it('Handles good response', async () => {
-  server.use(
-      http.get(URL, async () => {
-        return HttpResponse.json(POSTS, {
-          status: 200,
-        });
-      }),
-  );
+  mockGoodResponse();
   renderHome();
   expect(await screen.findByText('Find me!')).toBeInTheDocument();
 });
 
+it('Logout button exists', () => {
+  mockGoodResponse();
+  renderHome();
+  expect(screen.queryByLabelText('Logout')).toBeInTheDocument();
+});
+
 it('Redirects on logout', async () => {
+  mockGoodResponse();
+  mockLogout();
   renderHome();
   await screen.getByText('Logout').click();
   expect(await screen.findByText('Login')).toBeInTheDocument();

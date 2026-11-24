@@ -1,7 +1,7 @@
 import {expect, it} from 'vitest';
 import jwt from 'jsonwebtoken';
 
-import {request, login} from './setupTest.js';
+import {request, login, getCookie} from './setupTest.js';
 
 const user = {
   'username': 'fboarer0',
@@ -28,14 +28,23 @@ it('Returns HttpOnly token', async () => {
   await request.post('/api/v0/login')
       .send(user)
       .then((res) => {
-        cookie = res['header']['set-cookie'][0].split('; ');
+        cookie = getCookie(res);
         expect(cookie[0]).toBeDefined();
       });
 });
 
 it('Valid JWT', async () => {
   const cookie = await login(user);
-  const token = cookie.split('; ')[0].replace('authToken=', '');
+  const token = cookie
+      .split('; ')
+      .find((value) => value.startsWith('authToken='))
+      .replace('authToken=', '');
   jwt.verify(token, process.env.SECRET);
 });
 
+it('Returns user', async () => {
+  await request.post('/api/v0/login')
+      .send(user)
+      .then((res) =>
+        expect(res['body']['username']).toBe(user['username']));
+});

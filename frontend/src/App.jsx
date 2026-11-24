@@ -10,8 +10,7 @@
 */
 
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
-
-import {LoginProvider} from './context/LoginContext';
+import {UserProvider} from './context/UserContext';
 
 import Login from './view/Login';
 import Home from './view/Home';
@@ -22,7 +21,7 @@ import Home from './view/Home';
  */
 function App() {
   return (
-    <LoginProvider>
+    <UserProvider>
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<Login/>}/>
@@ -30,7 +29,7 @@ function App() {
           <Route path='/home' element={<Home/>}/>
         </Routes>
       </BrowserRouter>
-    </LoginProvider>
+    </UserProvider>
   );
 }
 

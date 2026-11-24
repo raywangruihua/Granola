@@ -19,6 +19,7 @@ import {fileURLToPath} from 'node:url';
 import http from 'http';
 
 import {login} from './router/login.js';
+import {logout} from './router/logout.js';
 import {check} from './middleware/auth.js';
 import * as posts from './router/posts.js';
 
@@ -53,6 +54,7 @@ app.use(
 // Create additional modules and delegate to their exports.
 
 app.post('/api/v0/login', login);
+app.post('/api/v0/logout', check, logout);
 app.get('/api/v0/posts', check, posts.retrieveAll);
 
 app.use((err, req, res, next) => {

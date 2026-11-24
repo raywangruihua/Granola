@@ -4,6 +4,7 @@
 
     [x] Database table with primary key and JSONB column for user data
     [x] Single, unauthenticated end point to present credentials (email/password) and return a security token (JWT)
+    [x] Logging out deletes JWT token
     [x] Mobile login screen
     [x] Desktop login screen
 
@@ -14,3 +15,8 @@
     [x] Simple home page with toolbar containing one post list sorted by date
     [x] Mobile
     [x] Desktop
+
+[x] Misc
+    
+    [x] Implement authenticated routes using context (redirect to login if not authenticated)
+    [x] Refactor password field into form

@@ -1,12 +1,46 @@
 import {setupServer} from 'msw/node';
 import userEvent from '@testing-library/user-event';
+import {http, HttpResponse} from 'msw';
 import {beforeAll, afterEach, afterAll} from 'vitest';
 
 const server = setupServer();
 const user = userEvent.setup();
 
+const mockLogout = () => {
+  server.use(
+      http.post('http://localhost:3010/api/v0/logout', async () => {
+        return new HttpResponse(null, {
+          status: 200,
+          headers: {
+            'Set-Cookie': 'authToken=; Path=/; ' +
+            'Expires=Thu, 01 Jan 1970 00:00:00 GMT',
+          },
+        });
+      }),
+  );
+};
+
+const mockGoodResponse = () => {
+  server.use(
+      http.get('http://localhost:3010/api/v0/posts', async () => {
+        return HttpResponse.json(
+            [
+              {
+                'id': 'e4847ee3-c635-48cd-8ad8-c6167083a7de',
+                'username': 'user123',
+                'time': '2026-09-29T22:36:13Z',
+                'content': 'Find me!',
+              },
+            ],
+            {
+              status: 200,
+            });
+      }),
+  );
+};
+
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-export {server, user};
+export {server, user, mockLogout, mockGoodResponse};

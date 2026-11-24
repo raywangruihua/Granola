@@ -15,7 +15,7 @@ export async function login(req, res) {
       httpOnly: true,
       sameSite: 'Strict',
     });
-    res.status(200).end();
+    res.status(200).json({'username': username});
   } else {
     res.status(401).send();
   }

@@ -1,13 +1,13 @@
+import {useState, useContext, useEffect} from 'react';
+import {useNavigate} from 'react-router-dom';
+import {UserContext} from '../context/UserContext';
+
 import Box from '@mui/material/Box';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-
-import PostList from './PostList';
-
-import {useState, useEffect} from 'react';
-import {useNavigate} from 'react-router-dom';
+import LogoutButton from './components/LogoutButton';
+import PostList from './components/PostList';
 
 /**
  * Home page
@@ -15,11 +15,8 @@ import {useNavigate} from 'react-router-dom';
  */
 function Home() {
   const [posts, setPosts] = useState([]);
+  const {user} = useContext(UserContext);
   const navigate = useNavigate();
-
-  const onClick = () => {
-    navigate('/login');
-  };
 
   const fetchPosts = () => {
     fetch('http://localhost:3010/api/v0/posts', {
@@ -41,8 +38,9 @@ function Home() {
   };
 
   useEffect(() => {
+    if (!user) navigate('/login');
     fetchPosts();
-  }, []);
+  }, [user]);
 
   return (
     <Box>
@@ -51,9 +49,7 @@ function Home() {
           <Typography variant='h6' sx={{flexGrow: 1}}>
             Granola
           </Typography>
-          <Button color='inherit' aria-label='Logout' onClick={onClick}>
-            Logout
-          </Button>
+          <LogoutButton/>
         </Toolbar>
       </AppBar>
       <Box>

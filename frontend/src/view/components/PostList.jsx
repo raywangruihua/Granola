@@ -8,10 +8,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-const months = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-];
+import * as model from '../../model/PostList';
 
 /**
  * Renders array of posts
@@ -20,38 +17,6 @@ const months = [
  * @returns {object} JSX component
  */
 function PostList({posts}) {
-  const now = new Date();
-
-  const startOfToday = new Date(now);
-  startOfToday.setUTCHours(0, 0, 0, 0);
-
-  const startOf1YearAgo = new Date(now);
-  startOf1YearAgo.setUTCFullYear(startOf1YearAgo.getUTCFullYear() - 1);
-
-  const resolveTime = (time) => {
-    const parsed = new Date(time);
-    if (parsed >= startOfToday) {
-      return `Today @ ${convert(parsed)}`;
-    } else if (parsed > startOf1YearAgo) {
-      return `${months[parsed.getUTCMonth()]} ${parsed.getUTCDate()} ` +
-             `@ ${convert(parsed)}`;
-    } else {
-      return 'More than a year ago';
-    }
-  };
-
-  const convert = (parsed) => {
-    const hours = parsed.getUTCHours();
-    const minutes = parsed.getUTCMinutes();
-    if (hours > 12) {
-      return `${hours - 12}:${minutes}pm`;
-    } else if (hours === 12) {
-      return `${hours}:${minutes}pm`;
-    } else {
-      return `${hours}:${minutes}am`;
-    }
-  };
-
   return (
     <List>
       {posts.map((post) => (
@@ -63,7 +28,7 @@ function PostList({posts}) {
             primary={
               <Box sx={{display: 'flex', justifyContent: 'space-between'}}>
                 <Typography>{post['username']}</Typography>
-                <Typography>{resolveTime(post['time'])}</Typography>
+                <Typography>{model.resolveTime(post['time'])}</Typography>
               </Box>
             }
             secondary={post['content']}

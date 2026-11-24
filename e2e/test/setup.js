@@ -63,4 +63,4 @@ const login = async (username, password) => {
   );
 };
 
-export {page, login};
+export {page, browser, login};

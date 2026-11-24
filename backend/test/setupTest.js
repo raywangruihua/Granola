@@ -5,7 +5,7 @@ import * as db from './db.js';
 import app from '../src/app.js';
 
 let server;
-let request;
+export let request;
 
 beforeAll(() => {
   server = app;
@@ -19,15 +19,17 @@ afterAll(async () => {
   await server.close();
 });
 
-const login = async (user) => {
+export const login = async (user) => {
   let cookie;
   await request.post('/api/v0/login')
       .send(user)
       .then((res) => {
-        cookie = res['header']['set-cookie'].find((value) =>
-          value.startsWith('authToken='));
+        cookie = getCookie(res);
       });
   return cookie;
 };
 
-export {request, login};
+export const getCookie = (res) => {
+  return res['header']['set-cookie']
+      .find((value) => value.startsWith('authToken='));
+};

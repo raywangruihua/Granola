@@ -26,8 +26,23 @@ paths:
       responses:
         200:
           description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
         401:
           description: Invalid username or password
+
+  /logout:
+    post:
+      security:
+        - cookieAuth: []
+      description: Logout
+      responses:
+        200:
+          description: Logout successful
+        401:
+          description: Logout unsuccessful
   
   /posts:
     get:
@@ -55,6 +70,13 @@ components:
         username:
           type: string
         password:
+          type: string
+
+    User:
+      type: object
+      additionalProperties: false
+      properties:
+        username:
           type: string
 
     Post:
