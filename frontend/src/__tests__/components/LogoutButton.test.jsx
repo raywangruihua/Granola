@@ -1,10 +1,10 @@
 import {expect, it} from 'vitest';
 import {render, screen, waitFor} from '@testing-library/react';
 
-import {user, mockLogout} from './setupTests.js';
-import {UserProvider} from '../context/UserContext';
+import {user, mockLogout} from '../setupTests.js';
+import {UserProvider} from '../../context/UserContext.jsx';
 
-import LogoutButton from '../view/components/LogoutButton';
+import LogoutButton from '../../view/components/LogoutButton.jsx';
 
 const renderLogoutButton = () => {
   render(

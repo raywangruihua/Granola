@@ -1,7 +1,7 @@
 import {beforeAll, vi, beforeEach, it, expect, afterAll} from 'vitest';
 import {render, screen} from '@testing-library/react';
 
-import PostList from '../view/components/PostList';
+import PostList from '../../view/components/PostList';
 
 const now = new Date();
 now.setUTCFullYear(2026);

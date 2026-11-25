@@ -1,15 +1,29 @@
 import {setupServer} from 'msw/node';
 import userEvent from '@testing-library/user-event';
+import {screen} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {beforeAll, afterEach, afterAll} from 'vitest';
 
 const server = setupServer();
 const user = userEvent.setup();
 
+const mockLogin = () => {
+  server.use(
+      http.post('http://localhost:3010/api/v0/login', async () => {
+        return HttpResponse.json({'username': 'mollymember'}, {
+          status: 200,
+          headers: {
+            'Set-Cookie': 'authToken=mockToken; Path=/; ',
+          },
+        });
+      }),
+  );
+};
+
 const mockLogout = () => {
   server.use(
       http.post('http://localhost:3010/api/v0/logout', async () => {
-        return new HttpResponse(null, {
+        return HttpResponse.json(null, {
           status: 200,
           headers: {
             'Set-Cookie': 'authToken=; Path=/; ' +
@@ -39,8 +53,18 @@ const mockGoodResponse = () => {
   );
 };
 
+const login = async () => {
+  await user.type(screen
+      .getByLabelText('Enter username')
+      .querySelector('input'), 'mollymember');
+  await user.type(screen
+      .getByLabelText('Enter password')
+      .querySelector('input'), 'password123');
+  await user.click(screen.getByText('Login'));
+};
+
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-export {server, user, mockLogout, mockGoodResponse};
+export {server, user, mockLogin, mockLogout, mockGoodResponse, login};
