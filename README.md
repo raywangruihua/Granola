@@ -20,3 +20,4 @@
     
     [x] Implement authenticated routes using context (redirect to login if not authenticated)
     [x] Refactor password field into form
+    [ ] Harden SQL queries with PostgreSQL SQL detection feature
