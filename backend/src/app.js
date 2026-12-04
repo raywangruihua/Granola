@@ -14,14 +14,16 @@ import * as yaml from 'js-yaml';
 import swaggerUi from 'swagger-ui-express';
 import fs from 'fs';
 import path from 'node:path';
+import cookieParser from 'cookie-parser';
 import OpenApiValidator from 'express-openapi-validator';
 import {fileURLToPath} from 'node:url';
 import http from 'http';
 
+import {check} from './middleware/auth.js';
 import {login} from './router/login.js';
 import {logout} from './router/logout.js';
-import {check} from './middleware/auth.js';
 import * as posts from './router/posts.js';
+import * as groups from './router/groups.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,6 +31,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
+app.use(cookieParser());
 
 const apiSpec = path.join(__dirname, '../api/openapi.yaml');
 
@@ -56,6 +59,7 @@ app.use(
 app.post('/api/v0/login', login);
 app.post('/api/v0/logout', check, logout);
 app.get('/api/v0/posts', check, posts.retrieveAll);
+app.get('/api/v0/groups', check, groups.retrieveAll);
 
 app.use((err, req, res, next) => {
   res.status(err.status).json({

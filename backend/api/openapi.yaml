@@ -32,7 +32,7 @@ paths:
                 $ref: '#/components/schemas/User'
         401:
           description: Invalid username or password
-
+  
   /logout:
     post:
       security:
@@ -42,13 +42,26 @@ paths:
         200:
           description: Logout successful
         401:
-          description: Logout unsuccessful
+          description: Unauthorised
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnexpectedError'
   
   /posts:
     get:
       security:
         - cookieAuth: []
       description: Retrieve all posts
+      parameters:
+        - name: group
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Group to retrieve posts from 
       responses:
         200:
           description: Posts retrieved successfully
@@ -59,18 +72,62 @@ paths:
                 items:
                   $ref: '#/components/schemas/Post'
         401:
-          description: Anauthorised
+          description: Unauthorised
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnexpectedError'
+
+  /groups:
+    get:
+      security:
+        - cookieAuth: []
+      description: Retrieve all groups
+      responses:
+        200:
+          description: Groups retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Group'
+        401:
+          description: Unauthorised
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnexpectedError'
 
 components:
   schemas:
+    UnexpectedError:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
+
     Credentials:
       type: object
       additionalProperties: false
       properties:
         username:
           type: string
+          format: email
         password:
           type: string
+      required:
+        - username
+        - password
 
     User:
       type: object
@@ -78,6 +135,21 @@ components:
       properties:
         username:
           type: string
+      required:
+        - username
+
+    Group:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+        - id
+        - name
 
     Post:
       type: object
@@ -88,9 +160,22 @@ components:
           format: uuid
         username:
           type: string
+        group:
+          $ref: '#/components/schemas/Group'
         time:
           type: string
           format: date-time
         content:
           type: string
+      required:
+        - id
+        - username
+        - time
+        - content
+
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie 
+      name: authToken
  

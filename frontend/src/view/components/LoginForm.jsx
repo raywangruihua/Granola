@@ -33,7 +33,10 @@ function LoginForm() {
             setError(true);
             return;
           }
-          updateUser(res.json());
+          return res.json();
+        })
+        .then((user) => {
+          if (user) updateUser(user);
         });
   };
 

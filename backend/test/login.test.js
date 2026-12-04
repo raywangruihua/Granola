@@ -1,40 +1,32 @@
 import {expect, it} from 'vitest';
 import jwt from 'jsonwebtoken';
 
-import {request, login, getCookie} from './setupTest.js';
-
-const user = {
-  'username': 'fboarer0',
-  'password': 'vQ9?ElQj(',
-};
+import * as setup from './setupTests.js';
 
 it('Rejects invalid credentials', async () => {
-  await request.post('/api/v0/login')
-      .send({
-        'username': 'invalidusername',
-        'password': 'invalidpassword',
-      })
+  await setup.request.post('/api/v0/login')
+      .send(setup.IVAN)
       .expect(401);
 });
 
 it('Accepts valid credentials', async () => {
-  await request.post('/api/v0/login')
-      .send(user)
+  await setup.request.post('/api/v0/login')
+      .send(setup.MOLLY)
       .expect(200);
 });
 
 it('Returns HttpOnly token', async () => {
   let cookie;
-  await request.post('/api/v0/login')
-      .send(user)
+  await setup.request.post('/api/v0/login')
+      .send(setup.MOLLY)
       .then((res) => {
-        cookie = getCookie(res);
+        cookie = setup.getCookie(res);
         expect(cookie[0]).toBeDefined();
       });
 });
 
 it('Valid JWT', async () => {
-  const cookie = await login(user);
+  const cookie = await setup.login(setup.MOLLY);
   const token = cookie
       .split('; ')
       .find((value) => value.startsWith('authToken='))
@@ -43,8 +35,8 @@ it('Valid JWT', async () => {
 });
 
 it('Returns user', async () => {
-  await request.post('/api/v0/login')
-      .send(user)
+  await setup.request.post('/api/v0/login')
+      .send(setup.MOLLY)
       .then((res) =>
-        expect(res['body']['username']).toBe(user['username']));
+        expect(res['body']['username']).toBe(setup.MOLLY['username']));
 });

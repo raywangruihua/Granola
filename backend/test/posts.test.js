@@ -1,11 +1,5 @@
 import {it, expect} from 'vitest';
-
-import {request, login} from './setupTest';
-
-const user = {
-  'username': 'maskewh0',
-  'password': 'jL7$EM$r~+EudY',
-};
+import {request, login, MOLLY} from './setupTests.js';
 
 it('Rejects unauthenticated requests', async () => {
   await request.get('/api/v0/posts')
@@ -18,16 +12,25 @@ it('Rejects invalid authentication tokens', async () => {
       .expect(401);
 });
 
-it('Accepts valid request', async () => {
-  const cookie = await login(user);
+it('Returns all posts', async () => {
+  const cookie = await login(MOLLY);
   await request.get('/api/v0/posts')
       .set('Cookie', [cookie])
-      .expect(200);
+      .then((res) => expect(res['body']).toHaveLength(5));
 });
 
-it('Returns list of post objects', async () => {
-  const cookie = await login(user);
+it('Returns group posts', async () => {
+  const cookie = await login(MOLLY);
   await request.get('/api/v0/posts')
+      .query({group: 'Molly Group 1'})
       .set('Cookie', [cookie])
-      .then((res) => expect(res['body'] instanceof Array).toBe(true));
+      .then((res) => expect(res['body']).toHaveLength(1));
+});
+
+it('Rejects request if user is not a member of a group', async () => {
+  const cookie = await login(MOLLY);
+  await request.get('/api/v0/posts')
+      .query({group: 'Mysterious Group'})
+      .set('Cookie', [cookie])
+      .expect(401);
 });

@@ -4,6 +4,21 @@ import supertest from 'supertest';
 import * as db from './db.js';
 import app from '../src/app.js';
 
+export const MOLLY = {
+  'username': 'molly@books.com',
+  'password': 'mollymember',
+};
+
+export const ANNA = {
+  'username': 'anna@books.com',
+  'password': 'annaadmin',
+};
+
+export const IVAN = {
+  'username': 'ivan@books.com',
+  'password': 'ivaninvalid',
+};
+
 let server;
 export let request;
 

@@ -1,14 +1,23 @@
--- Your DDL statements go here;
+-- Hi
 
-DROP TABLE IF EXISTS users CASCADE;
-CREATE TABLE users (
+DROP TABLE IF EXISTS "post" CASCADE;
+DROP TABLE IF EXISTS "group" CASCADE;
+DROP TABLE IF EXISTS "user" CASCADE;
+
+CREATE TABLE "user" (
     id UUID UNIQUE PRIMARY KEY DEFAULT gen_random_uuid(),
     data jsonb
 );
 
-DROP TABLE IF EXISTS posts CASCADE;
-CREATE TABLE posts (
+CREATE TABLE "group" (
     id UUID UNIQUE PRIMARY KEY DEFAULT gen_random_uuid(),
-    users UUID REFERENCES users(id),
+    "user" UUID REFERENCES "user"(id),
+    data jsonb
+);
+
+CREATE TABLE "post" (
+    id UUID UNIQUE PRIMARY KEY DEFAULT gen_random_uuid(),
+    "user" UUID REFERENCES "user"(id),
+    "group" UUID REFERENCES "group"(id),
     data jsonb
 );

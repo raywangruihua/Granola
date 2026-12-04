@@ -1,4 +1,5 @@
 import * as authModel from '../model/auth.js';
+import * as userModel from '../model/user.js';
 
 /**
  * Verify authentication token of request
@@ -9,11 +10,8 @@ import * as authModel from '../model/auth.js';
  */
 export async function check(req, res, next) {
   try {
-    const cookies = req['headers']['cookie']
-        .split('; ')
-        .filter((cookie) => cookie.startsWith('authToken='));
-    const token = cookies[0].replace('authToken=', '');
-    authModel.verify(token);
+    const data = authModel.verify(req.cookies.authToken);
+    req['user'] = await userModel.retrieveById(data['id']);
     next();
   } catch {
     return res.sendStatus(401);

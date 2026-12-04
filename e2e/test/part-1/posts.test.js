@@ -1,18 +1,21 @@
 import {it, expect} from 'vitest';
-import {page, login} from '../setup.js';
+import {page, login, MOLLY} from '../setup.js';
 
-const user = {
-  'username': 'fboarer0',
-  'password': 'vQ9?ElQj(',
-};
+it('Home page displays all posts', async () => {
+  await login(MOLLY);
+  const post1 = await page.waitForSelector('::-p-text(Molly Public Post.)');
+  const post2 = await page.waitForSelector('::-p-text(Anna Public Post.)');
+  const post3 = await page.waitForSelector('::-p-text(Molly Group 1 Post.)');
+  const post4 = await page.waitForSelector('::-p-text(Molly Group 2 Post.)');
+  const post5 = await page.waitForSelector('::-p-text(Molly Group 3 Post.)');
+  expect(post1 && post2 && post3 && post4 && post5).not.toBe(null);
+});
 
 it('Home page displays list of posts sorted by date', async () => {
-  await login(user['username'], user['password']);
-  const post1 = await page
-      .waitForSelector('::-p-text(This post should come before the other.)');
-  const post2 = await page
-      .waitForSelector('::-p-text(This post should come after the other.)');
+  await login(MOLLY);
+  const post1 = await page.waitForSelector('::-p-text(Molly Public Post.)');
+  const post2 = await page.waitForSelector('::-p-text(Anna Public Post.)');
   const box1 = await post1.boundingBox();
   const box2 = await post2.boundingBox();
-  expect(box1.y).toBeLessThan(box2.y);
+  expect(box2.y).toBeLessThan(box1.y);
 });

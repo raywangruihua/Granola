@@ -7,9 +7,19 @@ import http from 'http';
 import 'dotenv/config';
 import backend from '../../backend/src/app.js';
 
+export const MOLLY = {
+  'username': 'molly@books.com',
+  'password': 'mollymember',
+};
+
+export const IVAN = {
+  'username': 'ivan@books.com',
+  'password': 'ivaninvalid',
+};
+
 let frontend;
-let browser;
-let page;
+export let browser;
+export let page;
 
 beforeAll(() => {
   backend.listen(3010, () => {
@@ -53,14 +63,12 @@ afterEach(async () => {
   }
 });
 
-const login = async (username, password) => {
-  await page.type('input[type="text"]', username);
-  await page.type('input[type="password"]', password);
+export const login = async (user) => {
+  await page.type('input[type="text"]', user['username']);
+  await page.type('input[type="password"]', user['password']);
   await page.click('button[aria-label="Login"]');
   await page.waitForResponse((res) =>
     res.url().endsWith('/api/v0/login') &&
     res.request().method() === 'POST',
   );
 };
-
-export {page, browser, login};

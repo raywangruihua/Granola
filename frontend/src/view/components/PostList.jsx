@@ -11,7 +11,7 @@ import Typography from '@mui/material/Typography';
 import * as model from '../../model/PostList';
 
 /**
- * Renders array of posts
+ * Renders list of posts, does not sort the posts in any order
  * @param {object} props props
  * @param {Array} props.posts array of posts
  * @returns {object} JSX component

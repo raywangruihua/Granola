@@ -1,7 +1,7 @@
 import {createContext, useState} from 'react';
 import propTypes from 'prop-types';
 
-const UserContext = createContext(false);
+const UserContext = createContext('');
 
 /**
  * Login status context provider
