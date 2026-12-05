@@ -2,8 +2,6 @@ import propTypes from 'prop-types';
 
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
-import ListItemAvatar from '@mui/material/ListItemAvatar';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ListItemText from '@mui/material/ListItemText';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -21,9 +19,6 @@ function PostList({posts}) {
     <List>
       {posts.map((post) => (
         <ListItem key={post['id']}>
-          <ListItemAvatar>
-            <AccountCircleIcon/>
-          </ListItemAvatar>
           <ListItemText
             primary={
               <Box sx={{display: 'flex', justifyContent: 'space-between'}}>

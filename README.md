@@ -10,7 +10,7 @@
 
     [x] Users can log in if they supply valid credentials
     [x] Authenticated users can see a list of all posts they are allowed to see (public posts, private posts they created, and those in groups they belong to or own) sorted by date, most recent first
-    [ ] Responsive: Mobile and Desktop view
+    [ ] Responsive: Mobile and Desktop view (ongoing)
     [x] End-to-End tests for required basic functionality must exist and pass
 
 [ ] Additional Requirements
@@ -23,6 +23,7 @@
     [x] Mandatory user accounts
         [x] molly@books.com, mollymember
         [x] anna@books.com, annaadmin
+        [x] Mandatory users have at least 3 groups with at least 4 posts in each
     [ ] No plain text password in database
 
 Advanced Features
