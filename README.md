@@ -28,11 +28,14 @@
 
 Advanced Features
 
-- Login screen displays "Incorrect username or password" when invalid credentials provided
-- Redirects from home screen to login screen when unauthenticated (to prevent users from accessing home screen through typing in URL)
-- Redirects from login screen to home screen when authenticated
-- Logout
-- Logout clears cookie
-- Home screen contains group list that can be opened or closed
-- Selecting a group in the group list only displays posts from that group
-- Group posts are rendered using deep links
+[x] Login screen displays "Incorrect username or password" when invalid credentials provided
+[x] Redirects from home screen to login screen when unauthenticated (to prevent users from accessing home screen through typing in URL)
+[x] Redirects from login screen to home screen when authenticated
+[x] Logout
+[x] Home screen contains group list that can be opened or closed
+[x] Selecting a group in the group list only displays posts from that group
+[x] Group posts are rendered using deep links
+[ ] View own posts
+[ ] Delete own posts
+[ ] Create new posts
+[ ] Edit posts
