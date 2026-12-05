@@ -1,8 +1,7 @@
 import {useState, useContext, useEffect} from 'react';
-import {useNavigate} from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 
 import {UserContext} from '../context/UserContext';
-import {GroupContext} from '../context/GroupContext';
 
 import Box from '@mui/material/Box';
 import AppBar from '@mui/material/AppBar';
@@ -39,9 +38,8 @@ function Home() {
   const [groups, setGroups] = useState([]);
   const [open, setOpen] = useState(false);
 
+  const {group} = useParams();
   const {user} = useContext(UserContext);
-  const {group} = useContext(GroupContext);
-
   const navigate = useNavigate();
 
   const fetchURL = (url) => {

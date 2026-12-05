@@ -1,7 +1,6 @@
-import {useContext} from 'react';
 import propTypes from 'prop-types';
 
-import {GroupContext} from '../../context/GroupContext';
+import {useNavigate} from 'react-router-dom';
 
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -15,14 +14,14 @@ import ListItemText from '@mui/material/ListItemText';
  * @returns {object} JSX component
  */
 function GroupList({groups}) {
-  const {setGroup} = useContext(GroupContext);
+  const navigate = useNavigate();
 
   return (
     <List>
       <ListItem>
         <ListItemButton
           aria-label='Select all posts'
-          onClick={() => setGroup('')}
+          onClick={() => navigate('/home')}
         >
           <ListItemText>
             All
@@ -33,7 +32,7 @@ function GroupList({groups}) {
         <ListItem key={group['id']}>
           <ListItemButton
             aria-label={`Select ${group['name']} posts`}
-            onClick={() => setGroup(group['name'])}
+            onClick={() => navigate(`/home/${group['name']}`)}
           >
             <ListItemText>
               {group['name']}

@@ -1,3 +1,4 @@
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import {beforeEach, expect, it} from 'vitest';
 import {render, screen} from '@testing-library/react';
 
@@ -10,7 +11,13 @@ const groups = [
   },
 ];
 
-beforeEach(() => render(<GroupList groups={groups}/>));
+beforeEach(() => render(
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<GroupList groups={groups}/>}/>
+      </Routes>
+    </BrowserRouter>,
+));
 
 it('Renders', () => {});
 

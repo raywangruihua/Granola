@@ -26,7 +26,7 @@
     [x] Reject requests from users not a member of the group
     [x] Database table with primary key and a JSONB column for group objects, with foreign key to link users to groups as the owner
     [x] Join tables to link users to groups as members
-    [ ] Selecting a group shows a list of groups via a deep link
+    [x] Selecting a group shows a list of groups via a deep link
 
 [ ] Misc
     

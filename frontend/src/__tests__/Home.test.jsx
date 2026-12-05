@@ -3,7 +3,6 @@ import {beforeAll, afterAll, beforeEach, it, expect, describe} from 'vitest';
 import {render, screen, waitFor} from '@testing-library/react';
 
 import {UserProvider} from '../context/UserContext';
-import {GroupProvider} from '../context/GroupContext';
 
 import Home from '../view/Home';
 
@@ -18,13 +17,13 @@ beforeEach(() => {
 
 const renderHome = () => render(
     <UserProvider>
-      <GroupProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path='/' element={<Home/>}/>
-          </Routes>
-        </BrowserRouter>
-      </GroupProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<Home/>}/>
+          <Route path='/home' element={<Home/>}/>
+          <Route path='/home/:group/' element={<Home/>}/>
+        </Routes>
+      </BrowserRouter>
     </UserProvider>,
 );
 

@@ -16,7 +16,7 @@ function Login() {
 
 
   useEffect(() => {
-    if (user) navigate('/home');
+    if (user) navigate('/home/');
   }, [user]);
 
   return (
