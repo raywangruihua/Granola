@@ -158,10 +158,8 @@ components:
         id:
           type: string
           format: uuid
-        username:
+        author:
           type: string
-        group:
-          $ref: '#/components/schemas/Group'
         time:
           type: string
           format: date-time
@@ -169,7 +167,7 @@ components:
           type: string
       required:
         - id
-        - username
+        - author
         - time
         - content
 

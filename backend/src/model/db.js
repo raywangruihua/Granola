@@ -54,8 +54,8 @@ export async function retrieveAllPosts(id) {
       SELECT
           "post".id,
           "user".data->>'username' AS username,
-          "group".data->>'name' AS name,
-          "post".data
+          "post".data->>'time' AS time,
+          "post".data->>'content' AS content
       FROM "post" 
       LEFT JOIN "user" ON "post".user="user".id
       LEFT JOIN "group" ON "post".group="group".id
@@ -70,19 +70,42 @@ export async function retrieveAllPosts(id) {
 }
 
 /**
+ * Retrieve all posts created by the user
+ * @param {string} id user id
+ * @returns {Promise<Array>} array of posts sorted by most recent first
+ */
+export async function retrieveUserPosts(id) {
+  const query = {
+    text: `
+      SELECT
+          "post".id,
+          "user".data->>'username' as username,
+          "post".data->>'time' as time,
+          "post".data->>'content' as content
+      FROM "post"
+      JOIN "user" ON "post".user="user".id
+      WHERE "post".user=$1
+      ORDER BY ("post".data->>'time')::timestamptz DESC`,
+    values: [id],
+  };
+  const result = await pool.query(query);
+  return result.rows;
+}
+
+/**
  * Retrieve all group posts for user
- * @param {string} user user id
+ * @param {string} id user id
  * @param {string} group group name
  * @returns {Promise<Array>} array of posts sorted by most recent first
  */
-export async function retrieveAllGroupPosts(user, group) {
+export async function retrieveGroupPosts(id, group) {
   const query = {
     text: `
       SELECT
           "post".id,
           "user".data->>'username' AS username,
-          "group".data->>'name' AS name,
-          "post".data
+          "post".data->>'time' AS time,
+          "post".data->>'content' AS content
       FROM "post" 
       LEFT JOIN "user" ON "post".user="user".id
       LEFT JOIN "group" ON "post".group="group".id
@@ -90,7 +113,7 @@ export async function retrieveAllGroupPosts(user, group) {
           "group".data->>'name'=$1 AND
           ("group".data->'members') ? $2
       ORDER BY ("post".data->>'time')::timestamptz DESC`,
-    values: [group, user],
+    values: [group, id],
   };
   const result = await pool.query(query);
   return result.rows;
@@ -98,10 +121,10 @@ export async function retrieveAllGroupPosts(user, group) {
 
 /**
  * Retrieve all groups that the user is in
- * @param {string} user user id
+ * @param {string} id user id
  * @returns {Promise<Array>} array of groups
  */
-export async function retrieveAllGroupsById(user) {
+export async function retrieveGroupsById(id) {
   const query = {
     text: `
       SELECT
@@ -109,7 +132,7 @@ export async function retrieveAllGroupsById(user) {
         "group".id AS id
       FROM "group"
       WHERE ("group".data->'members') ? $1`,
-    values: [user],
+    values: [id],
   };
   const result = await pool.query(query);
   return result.rows;

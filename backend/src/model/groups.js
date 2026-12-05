@@ -5,6 +5,6 @@ import * as db from './db.js';
  * @param {string} id id
  * @returns {Promise<Array>} array of groups
  */
-export async function retrieveAllById(id) {
-  return await db.retrieveAllGroupsById(id);
+export async function retrieveGroupsById(id) {
+  return await db.retrieveGroupsById(id);
 }

@@ -35,7 +35,7 @@ Advanced Features
 [x] Home screen contains group list that can be opened or closed
 [x] Selecting a group in the group list only displays posts from that group
 [x] Group posts are rendered using deep links
-[ ] View own posts
+[x] View own posts
 [ ] Delete own posts
 [ ] Create new posts
 [ ] Edit posts

@@ -10,6 +10,33 @@ export const MOLLY = {
   'password': 'mollymember',
 };
 
+const MOLLY_POSTS = [
+  {
+    'id': 'e4847ee3-c635-48cd-8ad8-c6167083a7de',
+    'author': 'molly@books.com',
+    'time': '2024-02-13T20:08:37Z',
+    'content': 'Molly Public Post.',
+  },
+  {
+    'id': 'a5299efc-af0b-4df3-b730-a1a286e7cd74',
+    'author': 'molly@books.com',
+    'time': '2026-07-02T06:04:47Z',
+    'content': 'Molly Group 1 Post.',
+  },
+  {
+    'id': '852cec72-69dc-4bc7-922b-d067ddace1bd',
+    'author': 'molly@books.com',
+    'time': '2026-09-11T12:19:17Z',
+    'content': 'Molly Group 2 Post.',
+  },
+  {
+    'id': '90fa9394-50c1-4049-a99a-aea75b9a01a7',
+    'author': 'molly@books.com',
+    'time': '2026-05-09T14:45:10Z',
+    'content': 'Molly Group 3 Post',
+  },
+];
+
 export const server = setupServer();
 export const user = userEvent.setup();
 
@@ -99,10 +126,6 @@ export const mockPostsResponse = () => {
                 {
                   'id': 'a5299efc-af0b-4df3-b730-a1a286e7cd74',
                   'author': 'molly@books.com',
-                  'group': {
-                    'id': '23bfb6d0-41fb-4c62-9405-8aca5f0d8c64',
-                    'name': 'Molly Group 1',
-                  },
                   'time': '2026-07-02T06:04:47Z',
                   'content': 'Molly Group 1 Post.',
                 },
@@ -110,56 +133,19 @@ export const mockPostsResponse = () => {
               {
                 status: 200,
               });
+        } else if (group === 'My Posts') {
+          return HttpResponse.json(MOLLY_POSTS, {status: 200});
         }
 
-        return HttpResponse.json(
-            [
-              {
-                'id': 'e4847ee3-c635-48cd-8ad8-c6167083a7de',
-                'author': 'molly@books.com',
-                'time': '2024-02-13T20:08:37Z',
-                'content': 'Molly Public Post.',
-              },
-              {
-                'id': '08193ec4-5bc6-4b06-b786-52c6811ab687',
-                'author': 'anna@books.com',
-                'time': '2024-04-18T00:46:06Z',
-                'content': 'Anna Public Post.',
-              },
-              {
-                'id': 'a5299efc-af0b-4df3-b730-a1a286e7cd74',
-                'author': 'molly@books.com',
-                'group': {
-                  'id': '23bfb6d0-41fb-4c62-9405-8aca5f0d8c64',
-                  'name': 'Molly Group 1',
-                },
-                'time': '2026-07-02T06:04:47Z',
-                'content': 'Molly Group 1 Post.',
-              },
-              {
-                'id': '852cec72-69dc-4bc7-922b-d067ddace1bd',
-                'author': 'molly@books.com',
-                'group': {
-                  'id': '34604ed8-94fa-491d-9774-2a26704d0b72',
-                  'name': 'Molly Group 2',
-                },
-                'time': '2026-09-11T12:19:17Z',
-                'content': 'Molly Group 2 Post.',
-              },
-              {
-                'id': '90fa9394-50c1-4049-a99a-aea75b9a01a7',
-                'author': 'molly@books.com',
-                'group': {
-                  'id': 'f4a1acdc-1e32-42af-bbb0-33e9a1f907cf',
-                  'name': 'Molly Group 3',
-                },
-                'time': '2026-05-09T14:45:10Z',
-                'content': 'Molly Group 3 Post',
-              },
-            ],
-            {
-              status: 200,
-            });
+        return HttpResponse.json(MOLLY_POSTS.concat([{
+          'id': '08193ec4-5bc6-4b06-b786-52c6811ab687',
+          'author': 'anna@books.com',
+          'time': '2024-04-18T00:46:06Z',
+          'content': 'Anna Public Post.',
+        }]),
+        {
+          status: 200,
+        });
       }),
   );
 };

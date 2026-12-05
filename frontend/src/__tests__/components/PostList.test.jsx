@@ -24,25 +24,25 @@ moreThanAYearAgo.setUTCFullYear(2024);
 const posts = [
   {
     'id': '4d054284-2b86-4534-b589-a0ee32fa1bb5',
-    'username': 'kbrockwell2q',
+    'author': 'kbrockwell2q',
     'time': todayPM.toISOString(),
     'content': 'Exploring a new idea.',
   },
   {
     'id': '4d054284-2b86-4534-b589-a0ee32fa1bb0',
-    'username': 'easteregg',
+    'author': 'easteregg',
     'time': todayNoon.toISOString(),
     'content': 'This is an easter egg.',
   },
   {
     'id': 'a9bf5ca6-3462-4768-93e4-fe0e370ef9c1',
-    'username': 'hcammiemile2r',
+    'author': 'hcammiemile2r',
     'time': last12MthAM.toISOString(),
     'content': 'A great day for a walk.',
   },
   {
     'id': '11b50c60-bdb6-4666-bae6-528118df8cd6',
-    'username': 'ealesbrook2s',
+    'author': 'ealesbrook2s',
     'time': moreThanAYearAgo.toISOString(),
     'content': 'Finished my latest project.',
   },
@@ -61,22 +61,26 @@ beforeEach(() => render(<PostList posts={posts}/>));
 
 it('Renders', () => {});
 
+it('Displays author', async () => {
+  expect(screen.queryByText('kbrockwell2q')).toBeInTheDocument();
+});
+
+it('Displays content', async () => {
+  expect(screen.queryByText('Finished my latest project.')).toBeInTheDocument();
+});
+
 it('Today PM', () => {
-  expect(screen.queryByText(`Today @ 7:12pm`))
-      .toBeInTheDocument();
+  expect(screen.queryByText('Today @ 7:12pm')).toBeInTheDocument();
 });
 
 it('Last 12 months AM', () => {
-  expect(screen.queryByText(`Jun 21 @ 7:12am`))
-      .toBeInTheDocument();
+  expect(screen.queryByText('Jun 21 @ 7:12am')).toBeInTheDocument();
 });
 
 it('More than 1 year ago', () => {
-  expect(screen.queryByText('More than a year ago'))
-      .toBeInTheDocument();
+  expect(screen.queryByText('More than a year ago')).toBeInTheDocument();
 });
 
 it('12:00pm', () => {
-  expect(screen.queryByText('Today @ 12:12pm'))
-      .toBeInTheDocument();
+  expect(screen.queryByText('Today @ 12:12pm')).toBeInTheDocument();
 });

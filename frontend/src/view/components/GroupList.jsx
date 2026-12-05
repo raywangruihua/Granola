@@ -28,6 +28,16 @@ function GroupList({groups}) {
           </ListItemText>
         </ListItemButton>
       </ListItem>
+      <ListItem>
+        <ListItemButton
+          aria-label='Select my posts'
+          onClick={() => navigate('/home/My Posts')}
+        >
+          <ListItemText>
+            My Posts
+          </ListItemText>
+        </ListItemButton>
+      </ListItem>
       {groups.map((group) => (
         <ListItem key={group['id']}>
           <ListItemButton

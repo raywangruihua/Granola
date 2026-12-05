@@ -58,8 +58,8 @@ app.use(
 
 app.post('/api/v0/login', login);
 app.post('/api/v0/logout', check, logout);
-app.get('/api/v0/posts', check, posts.retrieveAll);
-app.get('/api/v0/groups', check, groups.retrieveAll);
+app.get('/api/v0/posts', check, posts.retrieve);
+app.get('/api/v0/groups', check, groups.retrieve);
 
 app.use((err, req, res, next) => {
   res.status(err.status).json({

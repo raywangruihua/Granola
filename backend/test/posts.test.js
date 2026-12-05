@@ -16,7 +16,7 @@ it('Returns all posts', async () => {
   const cookie = await login(MOLLY);
   await request.get('/api/v0/posts')
       .set('Cookie', [cookie])
-      .then((res) => expect(res.body.length).toBeGreaterThanOrEqual(5));
+      .then((res) => expect(res.body).toHaveLength(14));
 });
 
 it('Returns group posts', async () => {
@@ -24,7 +24,7 @@ it('Returns group posts', async () => {
   await request.get('/api/v0/posts')
       .query({group: 'Molly Group 1'})
       .set('Cookie', [cookie])
-      .then((res) => expect(res.body.length).toBeGreaterThanOrEqual(4));
+      .then((res) => expect(res.body).toHaveLength(4));
 });
 
 it('Rejects request if user is not a member of a group', async () => {
@@ -33,4 +33,12 @@ it('Rejects request if user is not a member of a group', async () => {
       .query({group: 'Mysterious Group'})
       .set('Cookie', [cookie])
       .expect(401);
+});
+
+it('Returns user posts', async () => {
+  const cookie = await login(MOLLY);
+  await request.get('/api/v0/posts')
+      .query({group: 'My Posts'})
+      .set('Cookie', [cookie])
+      .then((res) => expect(res.body).toHaveLength(13));
 });

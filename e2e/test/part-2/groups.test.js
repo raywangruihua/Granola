@@ -47,6 +47,28 @@ it('Group posts are shown via deep link', async () => {
   await login(MOLLY);
   await page.goto('http://localhost:3000/home/Molly%20Group%201');
   const post1 = await page.$('::-p-text(Molly Public Post.)');
-  const post2 = await page.$('::-p-text(Molly Group 1 Post.)');
+  const post2 = await page.$('::-p-text(Molly Group 1 Post 1.)');
   expect(!post1 && post2).toBeTruthy();
+});
+
+it('View all posts', async () => {
+  await login(MOLLY);
+  await page.waitForSelector('button[aria-label="Open groups list"]');
+  await page.click('button[aria-label="Open groups list"]');
+  await selectGroup('Molly Group 1');
+  await waitForUpdate();
+  await selectGroup('all');
+  await waitForUpdate();
+  expect(await page.$('::-p-text(Molly Public Post.)')).not.toBe(null);
+});
+
+it('View own posts', async () => {
+  await login(MOLLY);
+  await page.waitForSelector('button[aria-label="Open groups list"]');
+  await page.click('button[aria-label="Open groups list"]');
+  await selectGroup('my');
+  await waitForUpdate();
+  const post1 = await page.$('::-p-text(Molly Public Post.)');
+  const post2 = await page.$('::-p-text(Anna Public Post.)');
+  expect(post1 && !post2).toBeTruthy();
 });

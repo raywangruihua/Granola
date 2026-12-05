@@ -5,6 +5,6 @@ import * as model from '../model/groups.js';
  * @param {object} req Request
  * @param {object} res Response
  */
-export async function retrieveAll(req, res) {
-  res.status(200).json(await model.retrieveAllById(req.user.id));
+export async function retrieve(req, res) {
+  res.status(200).json(await model.retrieveGroupsById(req.user.id));
 }

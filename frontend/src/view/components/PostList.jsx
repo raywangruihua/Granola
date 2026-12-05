@@ -22,7 +22,7 @@ function PostList({posts}) {
           <ListItemText
             primary={
               <Box sx={{display: 'flex', justifyContent: 'space-between'}}>
-                <Typography>{post['username']}</Typography>
+                <Typography>{post['author']}</Typography>
                 <Typography>{model.resolveTime(post['time'])}</Typography>
               </Box>
             }
