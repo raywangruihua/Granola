@@ -10,7 +10,7 @@ export async function login(req, res) {
   const {username, password} = req['body'];
   const user = await userModel.retrieveByCredentials(username, password);
   if (user) {
-    const authToken = authModel.sign({id: user['id']});
+    const authToken = authModel.sign({id: user.id});
     res.cookie('authToken', authToken, {
       httpOnly: true,
       sameSite: 'Strict',

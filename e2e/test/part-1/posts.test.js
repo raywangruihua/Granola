@@ -1,7 +1,7 @@
 import {it, expect} from 'vitest';
 import {page, login, MOLLY} from '../setup.js';
 
-it('Home page displays all posts', async () => {
+it('Home page displays all posts by default', async () => {
   await login(MOLLY);
   const post1 = await page.waitForSelector('::-p-text(Molly Public Post.)');
   const post2 = await page.waitForSelector('::-p-text(Anna Public Post.)');
@@ -11,7 +11,7 @@ it('Home page displays all posts', async () => {
   expect(post1 && post2 && post3 && post4 && post5).not.toBe(null);
 });
 
-it('Home page displays list of posts sorted by date', async () => {
+it('Home page displays list of posts sorted by most recent first', async () => {
   await login(MOLLY);
   const post1 = await page.waitForSelector('::-p-text(Molly Public Post.)');
   const post2 = await page.waitForSelector('::-p-text(Anna Public Post.)');

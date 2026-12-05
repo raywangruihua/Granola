@@ -12,7 +12,7 @@ const selectGroup = async (groupName) => {
   await page.click(selector);
 };
 
-it('Home page displays list of groups', async () => {
+it('Open groups list', async () => {
   await login(MOLLY);
   await page.waitForSelector('button[aria-label="Open groups list"]');
   await page.click('button[aria-label="Open groups list"]');
@@ -21,6 +21,17 @@ it('Home page displays list of groups', async () => {
   const group3 = await page.$('::-p-text(Molly Group 2)');
   const group4 = await page.$('::-p-text(Molly Group 3)');
   expect(group1 && group2 && group3 && group4).toBeTruthy();
+});
+
+it('Close groups list', async () => {
+  await login(MOLLY);
+  await page.waitForSelector('button[aria-label="Open groups list"]');
+  await page.click('button[aria-label="Open groups list"]');
+  await waitForUpdate();
+  await page.click('button[aria-label="Close groups list"]');
+  await waitForUpdate();
+  expect(await isVisible('[aria-label="Select Molly Group 1 posts"]'))
+      .toBe(false);
 });
 
 it('Only display group posts', async () => {
@@ -34,17 +45,6 @@ it('Only display group posts', async () => {
   const post3 = await page.$('::-p-text(Molly Group 2 Post.)');
   const post4 = await page.$('::-p-text(Molly Group 3 Post.)');
   expect(post1 || post2 || post3 || post4).toBeFalsy();
-});
-
-it('Close groups list', async () => {
-  await login(MOLLY);
-  await page.waitForSelector('button[aria-label="Open groups list"]');
-  await page.click('button[aria-label="Open groups list"]');
-  await waitForUpdate();
-  await page.click('button[aria-label="Close groups list"]');
-  await waitForUpdate();
-  expect(await isVisible('[aria-label="Select Molly Group 1 posts"]'))
-      .toBe(false);
 });
 
 it('Group posts are shown via deep link', async () => {

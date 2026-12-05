@@ -1,4 +1,4 @@
--- Hi
+-- Comment required for coverage in test/db.js
 
 DROP TABLE IF EXISTS "post" CASCADE;
 DROP TABLE IF EXISTS "group" CASCADE;
