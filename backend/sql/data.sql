@@ -2,9 +2,9 @@ DELETE FROM "user";
 DELETE FROM "group";
 DELETE FROM "post";
 
-INSERT INTO "user" VALUES ('f3b4d6f6-13c1-472c-a117-f859236896ae', '{"username":"molly@books.com","password":"mollymember"}');
-INSERT INTO "user" VALUES ('e0f66a03-af36-472a-8768-cdc857829102', '{"username":"anna@books.com","password":"annaadmin"}');
-INSERT INTO "user" VALUES ('5ffc1390-60f3-4313-8f0a-c752b85f4b33', '{"username":"mysterio@books.com","password":"mysteriomysterious"}');
+INSERT INTO "user" VALUES ('f3b4d6f6-13c1-472c-a117-f859236896ae', '{"username":"molly@books.com","password":"$1$xHhSqRIa$vZ2PU88mLrDNAkCcCewGD1"}');
+INSERT INTO "user" VALUES ('e0f66a03-af36-472a-8768-cdc857829102', '{"username":"anna@books.com","password":"$1$VmyYXDiM$cqp06JwqgIFOnsZUhiXg90"}');
+INSERT INTO "user" VALUES ('5ffc1390-60f3-4313-8f0a-c752b85f4b33', '{"username":"mysterio@books.com","password":"$1$xdD4pttZ$kQdnomd88hnGhVv9lNuQO1"}');
 
 INSERT INTO "group" VALUES ('23bfb6d0-41fb-4c62-9405-8aca5f0d8c64', 'f3b4d6f6-13c1-472c-a117-f859236896ae', '{"name":"Molly Group 1","members": ["f3b4d6f6-13c1-472c-a117-f859236896ae"]}');
 INSERT INTO "group" VALUES ('34604ed8-94fa-491d-9774-2a26704d0b72', 'f3b4d6f6-13c1-472c-a117-f859236896ae', '{"name":"Molly Group 2","members": ["f3b4d6f6-13c1-472c-a117-f859236896ae"]}');

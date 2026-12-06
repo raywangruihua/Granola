@@ -7,9 +7,7 @@ import * as db from './db.js';
  * @returns {Promise<object|undefined>} user
  */
 export async function retrieveByCredentials(username, password) {
-  const user = await db.retrieveUserByUsername(username);
-  if (user && password === user.data.password) return user;
-  return undefined;
+  return await db.retrieveUserByCredentials(username, password);
 }
 
 /**

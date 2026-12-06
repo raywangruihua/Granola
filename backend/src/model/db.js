@@ -12,16 +12,18 @@ const pool = new pg.Pool({
 });
 
 /**
- * Retrieve user by username
+ * Retrieve user by credentials
  * @param {string} username username
+ * @param {string} password password
  * @returns {Promise<object|undefined>} user
  */
-export async function retrieveUserByUsername(username) {
+export async function retrieveUserByCredentials(username, password) {
   const query = {
     text: `
       SELECT * FROM "user"
-      WHERE "user".data->>'username'=$1`,
-    values: [username],
+      WHERE "user".data->>'username'=$1 AND
+          "user".data->>'password'=crypt($2, "user".data->>'password')`,
+    values: [username, password],
   };
   const result = await pool.query(query);
   return result.rows[0];

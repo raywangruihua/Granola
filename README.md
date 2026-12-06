@@ -36,6 +36,6 @@ Advanced Features
 [x] Selecting a group in the group list only displays posts from that group
 [x] Group posts are rendered using deep links
 [x] View own posts
-[ ] Delete own posts
 [ ] Create new posts
+[ ] Delete own posts
 [ ] Edit posts
