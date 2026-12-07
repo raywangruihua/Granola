@@ -2,6 +2,8 @@
 
 A full stack web application miniproject for CSE186 at UCSC. Built using the NERP stack. Credits to Dr David Harrsion for providing starter code.
 
+View a short demonstration [here](https://youtu.be/6Bd2uRzb73I).
+
 ## Todo
 
 [x] Fundamental Requirements
