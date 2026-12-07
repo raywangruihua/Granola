@@ -8,4 +8,5 @@ copypaste
 dist
 
 # Misc
-Assignment8.pdf
+*.pdf
+*.zip

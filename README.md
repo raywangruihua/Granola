@@ -1,4 +1,8 @@
-# Todo
+# Granola
+
+A full stack web application miniproject for CSE186 at UCSC. Built using the NERP stack. Credits to Dr David Harrsion for providing starter code.
+
+## Todo
 
 [x] Fundamental Requirements
 
@@ -13,18 +17,18 @@
     [ ] Responsive: Mobile and Desktop view (ongoing)
     [x] End-to-End tests for required basic functionality must exist and pass
 
-[ ] Additional Requirements
+[x] Additional Requirements
 
-    [ ] Make a short YouTube video of Web App demonstrating features
-    [ ] Make unlisted
-    [ ] No more than 3 minutes
-    [ ] Demonstrate all features with e2e tests
-    [ ] Include bulleted list of e2e tested features in video description
+    [x] Make a short YouTube video of Web App demonstrating features
+    [x] Make unlisted
+    [x] No more than 3 minutes
+    [x] Demonstrate all features with e2e tests
+    [x] Include bulleted list of e2e tested features in video description
     [x] Mandatory user accounts
         [x] molly@books.com, mollymember
         [x] anna@books.com, annaadmin
         [x] Mandatory users have at least 3 groups with at least 4 posts in each
-    [ ] No plain text password in database
+    [x] No plain text password in database
 
 Advanced Features
 
@@ -36,6 +40,3 @@ Advanced Features
 [x] Selecting a group in the group list only displays posts from that group
 [x] Group posts are rendered using deep links
 [x] View own posts
-[ ] Create new posts
-[ ] Delete own posts
-[ ] Edit posts
